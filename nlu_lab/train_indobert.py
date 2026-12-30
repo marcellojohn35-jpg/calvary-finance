@@ -14,6 +14,8 @@ def main():
     p.add_argument("--epochs",type=int,default=5)
     p.add_argument("--batch-size",type=int,default=16)
     p.add_argument("--local-files-only",action="store_true")
+    p.add_argument("--safe-only",action="store_true",help="Require SafeTensors weights")
+    p.add_argument("--replace-head",action="store_true",help="Reinitialize incompatible classifier head for a prior fine-tuned model")
     args=p.parse_args()
     if args.epochs<1 or args.batch_size<1: p.error("positive epochs and batch size required")
     import torch
@@ -31,7 +33,7 @@ def main():
     wordpiece = args.model == "indobenchmark/indobert-lite-base-p2" or (Path(args.model)/"vocab.txt").is_file()
     tokenizer_cls = BertTokenizer if wordpiece else AutoTokenizer
     tokenizer=tokenizer_cls.from_pretrained(args.model,local_files_only=args.local_files_only)
-    model=AutoModelForSequenceClassification.from_pretrained(args.model,num_labels=len(labels),label2id=label2id,id2label=id2label,local_files_only=args.local_files_only).to(device)
+    model=AutoModelForSequenceClassification.from_pretrained(args.model,num_labels=len(labels),label2id=label2id,id2label=id2label,local_files_only=args.local_files_only,use_safetensors=True if args.safe_only else None,ignore_mismatched_sizes=args.replace_head).to(device)
     def batch(rows):
         features=tokenizer([r["text"] for r in rows],padding=True,truncation=True,max_length=96,return_tensors="pt")
         features["labels"]=torch.tensor([label2id[r["intent"]] for r in rows],dtype=torch.long)
