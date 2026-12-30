@@ -1,0 +1,441 @@
+{
+  "note": "Synthetic template holdout; not a real-user benchmark; candidate tests intent only, not accounting or slot accuracy.",
+  "counts": {
+    "train": 613,
+    "validation": 72,
+    "test": 112
+  },
+  "test_label_counts": {
+    "debt": 22,
+    "transfer": 18,
+    "expense": 23,
+    "balance": 7,
+    "correction": 13,
+    "report": 5,
+    "unknown": 3,
+    "income": 21
+  },
+  "baseline_raw": {
+    "accuracy": 0.7589,
+    "macro_f1": 0.6927,
+    "per_intent": {
+      "balance": {
+        "precision": 1.0,
+        "recall": 0.8571428571428571,
+        "f1-score": 0.9230769230769231,
+        "support": 7.0
+      },
+      "correction": {
+        "precision": 1.0,
+        "recall": 0.38461538461538464,
+        "f1-score": 0.5555555555555556,
+        "support": 13.0
+      },
+      "debt": {
+        "precision": 0.8823529411764706,
+        "recall": 0.6818181818181818,
+        "f1-score": 0.7692307692307693,
+        "support": 22.0
+      },
+      "expense": {
+        "precision": 0.6206896551724138,
+        "recall": 0.782608695652174,
+        "f1-score": 0.6923076923076923,
+        "support": 23.0
+      },
+      "income": {
+        "precision": 0.6666666666666666,
+        "recall": 0.9523809523809523,
+        "f1-score": 0.7843137254901961,
+        "support": 21.0
+      },
+      "report": {
+        "precision": 0.5,
+        "recall": 0.4,
+        "f1-score": 0.4444444444444444,
+        "support": 5.0
+      },
+      "transfer": {
+        "precision": 0.9473684210526315,
+        "recall": 1.0,
+        "f1-score": 0.972972972972973,
+        "support": 18.0
+      },
+      "unknown": {
+        "precision": 0.5,
+        "recall": 0.3333333333333333,
+        "f1-score": 0.4,
+        "support": 3.0
+      },
+      "accuracy": 0.7589285714285714,
+      "macro avg": {
+        "precision": 0.7646347105085227,
+        "recall": 0.6739874256178604,
+        "f1-score": 0.6927377603848193,
+        "support": 112.0
+      },
+      "weighted avg": {
+        "precision": 0.7923237353017433,
+        "recall": 0.7589285714285714,
+        "f1-score": 0.7494307009012892,
+        "support": 112.0
+      }
+    }
+  },
+  "baseline_hybrid": {
+    "accuracy": 0.5714,
+    "macro_f1": 0.5345,
+    "per_intent": {
+      "balance": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 7.0
+      },
+      "correction": {
+        "precision": 1.0,
+        "recall": 0.46153846153846156,
+        "f1-score": 0.631578947368421,
+        "support": 13.0
+      },
+      "debt": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1-score": 0.6666666666666666,
+        "support": 22.0
+      },
+      "expense": {
+        "precision": 0.9375,
+        "recall": 0.6521739130434783,
+        "f1-score": 0.7692307692307693,
+        "support": 23.0
+      },
+      "income": {
+        "precision": 1.0,
+        "recall": 0.7619047619047619,
+        "f1-score": 0.8648648648648649,
+        "support": 21.0
+      },
+      "report": {
+        "precision": 0.4166666666666667,
+        "recall": 1.0,
+        "f1-score": 0.5882352941176471,
+        "support": 5.0
+      },
+      "transfer": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1-score": 0.6666666666666666,
+        "support": 18.0
+      },
+      "unknown": {
+        "precision": 0.047619047619047616,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.08888888888888889,
+        "support": 3.0
+      },
+      "accuracy": 0.5714285714285714,
+      "macro avg": {
+        "precision": 0.6752232142857143,
+        "recall": 0.567785475394171,
+        "f1-score": 0.5345165122254906,
+        "support": 112.0
+      },
+      "weighted avg": {
+        "precision": 0.8731133078231293,
+        "recall": 0.5714285714285714,
+        "f1-score": 0.660174160483758,
+        "support": 112.0
+      }
+    }
+  },
+  "candidate": {
+    "accuracy": 0.7321,
+    "macro_f1": 0.7214,
+    "per_intent": {
+      "balance": {
+        "precision": 0.875,
+        "recall": 1.0,
+        "f1-score": 0.9333333333333333,
+        "support": 7.0
+      },
+      "correction": {
+        "precision": 0.9285714285714286,
+        "recall": 1.0,
+        "f1-score": 0.9629629629629629,
+        "support": 13.0
+      },
+      "debt": {
+        "precision": 1.0,
+        "recall": 0.13636363636363635,
+        "f1-score": 0.24,
+        "support": 22.0
+      },
+      "expense": {
+        "precision": 0.4791666666666667,
+        "recall": 1.0,
+        "f1-score": 0.647887323943662,
+        "support": 23.0
+      },
+      "income": {
+        "precision": 0.8235294117647058,
+        "recall": 0.6666666666666666,
+        "f1-score": 0.7368421052631579,
+        "support": 21.0
+      },
+      "report": {
+        "precision": 1.0,
+        "recall": 0.6,
+        "f1-score": 0.75,
+        "support": 5.0
+      },
+      "transfer": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 18.0
+      },
+      "unknown": {
+        "precision": 1.0,
+        "recall": 0.3333333333333333,
+        "f1-score": 0.5,
+        "support": 3.0
+      },
+      "accuracy": 0.7321428571428571,
+      "macro avg": {
+        "precision": 0.8882834383753502,
+        "recall": 0.7170454545454545,
+        "f1-score": 0.7213782156878896,
+        "support": 112.0
+      },
+      "weighted avg": {
+        "precision": 0.8438516031412566,
+        "recall": 0.7321428571428571,
+        "f1-score": 0.6960441474382356,
+        "support": 112.0
+      }
+    }
+  },
+  "candidate_validation": {
+    "accuracy": 0.7639,
+    "macro_f1": 0.6516,
+    "per_intent": {
+      "balance": {
+        "precision": 0.8571428571428571,
+        "recall": 1.0,
+        "f1-score": 0.9230769230769231,
+        "support": 6.0
+      },
+      "correction": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 2.0
+      },
+      "debt": {
+        "precision": 0.625,
+        "recall": 0.9090909090909091,
+        "f1-score": 0.7407407407407407,
+        "support": 11.0
+      },
+      "expense": {
+        "precision": 0.7142857142857143,
+        "recall": 1.0,
+        "f1-score": 0.8333333333333334,
+        "support": 20.0
+      },
+      "income": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 12.0
+      },
+      "report": {
+        "precision": 1.0,
+        "recall": 0.6,
+        "f1-score": 0.75,
+        "support": 5.0
+      },
+      "transfer": {
+        "precision": 0.9333333333333333,
+        "recall": 1.0,
+        "f1-score": 0.9655172413793104,
+        "support": 14.0
+      },
+      "unknown": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 2.0
+      },
+      "accuracy": 0.7638888888888888,
+      "macro avg": {
+        "precision": 0.6412202380952381,
+        "recall": 0.6886363636363637,
+        "f1-score": 0.6515835298162884,
+        "support": 72.0
+      },
+      "weighted avg": {
+        "precision": 0.6440310846560846,
+        "recall": 0.7638888888888888,
+        "f1-score": 0.6891738573970376,
+        "support": 72.0
+      }
+    }
+  },
+  "candidate_training_seconds": 1.368,
+  "batch_ms_per_message": 0.0598,
+  "candidate_errors": [
+    {
+      "text": "lunasi hutang goceng",
+      "expected": "debt",
+      "predicted": "expense"
+    },
+    {
+      "text": "customer masih punya tunggakan 1,5 juta",
+      "expected": "debt",
+      "predicted": "income"
+    },
+    {
+      "text": "barang listrik ngutang 120k",
+      "expected": "debt",
+      "predicted": "expense"
+    },
+    {
+      "text": "barang roti ngutang goceng",
+      "expected": "debt",
+      "predicted": "expense"
+    },
+    {
+      "text": "tolong bikin pantun",
+      "expected": "unknown",
+      "predicted": "expense"
+    },
+    {
+      "text": "fee freelance udh cair 25000",
+      "expected": "income",
+      "predicted": "expense"
+    },
+    {
+      "text": "customer masih punya tunggakan 2 juta",
+      "expected": "debt",
+      "predicted": "expense"
+    },
+    {
+      "text": "customer masih punya tunggakan Rp150.000",
+      "expected": "debt",
+      "predicted": "expense"
+    },
+    {
+      "text": "berapa umur bumi",
+      "expected": "unknown",
+      "predicted": "balance"
+    },
+    {
+      "text": "customer masih punya tunggakan goceng",
+      "expected": "debt",
+      "predicted": "expense"
+    },
+    {
+      "text": "mau lihat ringkasan uang masuk dan keluar",
+      "expected": "report",
+      "predicted": "income"
+    },
+    {
+      "text": "fee freelance udh cair 120k",
+      "expected": "income",
+      "predicted": "expense"
+    },
+    {
+      "text": "barang alat tulis ngutang 1,5 juta",
+      "expected": "debt",
+      "predicted": "expense"
+    },
+    {
+      "text": "fee freelance udh cair 4rb",
+      "expected": "income",
+      "predicted": "expense"
+    },
+    {
+      "text": "customer masih punya tunggakan 25000",
+      "expected": "debt",
+      "predicted": "income"
+    },
+    {
+      "text": "barang alat tulis ngutang 4rb",
+      "expected": "debt",
+      "predicted": "expense"
+    },
+    {
+      "text": "fee freelance udh cair Rp150.000",
+      "expected": "income",
+      "predicted": "expense"
+    },
+    {
+      "text": "barang alat tulis ngutang 120k",
+      "expected": "debt",
+      "predicted": "expense"
+    },
+    {
+      "text": "barang transport ngutang 1,5 juta",
+      "expected": "debt",
+      "predicted": "expense"
+    },
+    {
+      "text": "rekap seluruh transaksi toko",
+      "expected": "report",
+      "predicted": "correction"
+    },
+    {
+      "text": "lunasi hutang 15 ribu",
+      "expected": "debt",
+      "predicted": "expense"
+    },
+    {
+      "text": "barang roti ngutang 2 juta",
+      "expected": "debt",
+      "predicted": "expense"
+    },
+    {
+      "text": "fee freelance udh cair 15 ribu",
+      "expected": "income",
+      "predicted": "expense"
+    },
+    {
+      "text": "fee freelance udh cair 2 juta",
+      "expected": "income",
+      "predicted": "expense"
+    },
+    {
+      "text": "order alat tulis lunas masuk 15 ribu",
+      "expected": "income",
+      "predicted": "expense"
+    },
+    {
+      "text": "lunasi hutang Rp150.000",
+      "expected": "debt",
+      "predicted": "expense"
+    },
+    {
+      "text": "barang pulsa ngutang Rp150.000",
+      "expected": "debt",
+      "predicted": "expense"
+    },
+    {
+      "text": "barang stok ngutang 2 juta",
+      "expected": "debt",
+      "predicted": "expense"
+    },
+    {
+      "text": "customer masih punya tunggakan 120k",
+      "expected": "debt",
+      "predicted": "expense"
+    },
+    {
+      "text": "barang pulsa ngutang goceng",
+      "expected": "debt",
+      "predicted": "expense"
+    }
+  ],
+  "candidate_artifact_bytes": 178022
+}
