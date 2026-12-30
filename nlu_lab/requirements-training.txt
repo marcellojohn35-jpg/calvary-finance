@@ -1,0 +1,4 @@
+# Install a PyTorch build appropriate for your CPU/GPU first.
+torch>=2.2,<3
+transformers>=4.46,<5
+sentencepiece>=0.2,<1
