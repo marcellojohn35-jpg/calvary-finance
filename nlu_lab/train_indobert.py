@@ -18,7 +18,7 @@ def main():
     if args.epochs<1 or args.batch_size<1: p.error("positive epochs and batch size required")
     import torch
     from torch.utils.data import DataLoader
-    from transformers import AutoTokenizer, AutoModelForSequenceClassification
+    from transformers import AutoTokenizer, BertTokenizer, AutoModelForSequenceClassification
     from sklearn.metrics import accuracy_score, f1_score
     random.seed(142); torch.manual_seed(142)
     if torch.cuda.is_available(): torch.cuda.manual_seed_all(142)
@@ -27,7 +27,10 @@ def main():
     labels=sorted({r["intent"] for r in rows})
     label2id={v:i for i,v in enumerate(labels)}
     id2label={i:v for v,i in label2id.items()}
-    tokenizer=AutoTokenizer.from_pretrained(args.model,local_files_only=args.local_files_only)
+    # IndoBERT-Lite P2 publishes WordPiece vocab.txt despite ALBERT model_type.
+    wordpiece = args.model == "indobenchmark/indobert-lite-base-p2" or (Path(args.model)/"vocab.txt").is_file()
+    tokenizer_cls = BertTokenizer if wordpiece else AutoTokenizer
+    tokenizer=tokenizer_cls.from_pretrained(args.model,local_files_only=args.local_files_only)
     model=AutoModelForSequenceClassification.from_pretrained(args.model,num_labels=len(labels),label2id=label2id,id2label=id2label,local_files_only=args.local_files_only).to(device)
     def batch(rows):
         features=tokenizer([r["text"] for r in rows],padding=True,truncation=True,max_length=96,return_tensors="pt")
