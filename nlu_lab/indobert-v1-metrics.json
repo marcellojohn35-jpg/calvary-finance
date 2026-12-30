@@ -1,0 +1,54 @@
+{
+  "base_model": "LazarusNLP/indobert-lite-base-p1-indonli-distil-mdeberta",
+  "device": "cpu",
+  "trainable_parameters": 11689736,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 1.5491159070621838,
+      "accuracy": 0.6805555555555556,
+      "macro_f1": 0.4941822787793096
+    },
+    {
+      "epoch": 2,
+      "loss": 0.3876221055140743,
+      "accuracy": 0.7916666666666666,
+      "macro_f1": 0.6738095238095239
+    },
+    {
+      "epoch": 3,
+      "loss": 0.04321817225208143,
+      "accuracy": 0.7916666666666666,
+      "macro_f1": 0.674747290220436
+    },
+    {
+      "epoch": 4,
+      "loss": 0.008242339748502164,
+      "accuracy": 0.7916666666666666,
+      "macro_f1": 0.674747290220436
+    },
+    {
+      "epoch": 5,
+      "loss": 0.0045206573574090156,
+      "accuracy": 0.7916666666666666,
+      "macro_f1": 0.6782967032967033
+    }
+  ],
+  "test": {
+    "accuracy": 0.7232142857142857,
+    "macro_f1": 0.5818550281954887
+  },
+  "note": "Synthetic holdout only; intent classification only.",
+  "base_revision": "d7e8a56256a7e5e567ab7dea7731feed8b18ac3d",
+  "training_commit": "9492a50fe87e0038fefb0e9d2e239db461856bf4",
+  "dataset_counts": {
+    "train": 613,
+    "validation": 72,
+    "test": 112
+  },
+  "model_sha256": "261f02eb6a83b4857b24c2f2d5cad6254b3c2277bb4ba41126f55b83dfc57576",
+  "resource_limits": {
+    "cpu": 2,
+    "memory_gib": 4
+  }
+}
